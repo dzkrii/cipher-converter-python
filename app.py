@@ -13,10 +13,11 @@ def encrypt():
     text = data.get('text', '')
     caesar_key = int(data.get('caesar_key', 0))
     rail_key = int(data.get('rail_key', 1))
-    playfair_key = data.get('playfair_key', '')
+    affine_a = int(data.get('affine_a', 1))
+    affine_b = int(data.get('affine_b', 0))
     
     try:
-        result = encrypt_combined(text, caesar_key, rail_key, playfair_key)
+        result = encrypt_combined(text, caesar_key, rail_key, affine_a, affine_b)
         return jsonify({'success': True, 'result': result})
     except Exception as e:
         return jsonify({'success': False, 'error': str(e)})
@@ -27,10 +28,11 @@ def decrypt():
     text = data.get('text', '')
     caesar_key = int(data.get('caesar_key', 0))
     rail_key = int(data.get('rail_key', 1))
-    playfair_key = data.get('playfair_key', '')
+    affine_a = int(data.get('affine_a', 1))
+    affine_b = int(data.get('affine_b', 0))
     
     try:
-        result = decrypt_combined(text, caesar_key, rail_key, playfair_key)
+        result = decrypt_combined(text, caesar_key, rail_key, affine_a, affine_b)
         return jsonify({'success': True, 'result': result})
     except Exception as e:
         return jsonify({'success': False, 'error': str(e)})

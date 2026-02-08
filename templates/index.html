@@ -161,7 +161,7 @@
           <span class="flow-arrow">→</span>
           <span class="flow-step">Rail Fence</span>
           <span class="flow-arrow">→</span>
-          <span class="flow-step">Playfair</span>
+          <span class="flow-step">Affine</span>
         </div>
 
         <div class="row g-3">
@@ -175,8 +175,8 @@
             ></textarea>
           </div>
 
-          <div class="col-md-4">
-            <label for="caesarKey" class="form-label">Caesar Key (Shift)</label>
+          <div class="col-md-3">
+            <label for="caesarKey" class="form-label">Caesar (Shift)</label>
             <input
               type="number"
               class="form-control"
@@ -185,8 +185,8 @@
             />
           </div>
 
-          <div class="col-md-4">
-            <label for="railKey" class="form-label">Rail Fence Rails</label>
+          <div class="col-md-3">
+            <label for="railKey" class="form-label">Rail Fence (Rails)</label>
             <input
               type="number"
               class="form-control"
@@ -196,13 +196,31 @@
             />
           </div>
 
-          <div class="col-md-4">
-            <label for="playfairKey" class="form-label">Playfair Key</label>
+          <div class="col-md-3">
+            <label for="affineA" class="form-label">Affine (A: Coprime 26)</label>
+            <select class="form-control" id="affineA">
+              <option value="1">1</option>
+              <option value="3">3</option>
+              <option value="5">5</option>
+              <option value="7">7</option>
+              <option value="9">9</option>
+              <option value="11">11</option>
+              <option value="15">15</option>
+              <option value="17">17</option>
+              <option value="19">19</option>
+              <option value="21">21</option>
+              <option value="23">23</option>
+              <option value="25">25</option>
+            </select>
+          </div>
+
+          <div class="col-md-3">
+            <label for="affineB" class="form-label">Affine (B: Shift)</label>
             <input
-              type="text"
+              type="number"
               class="form-control"
-              id="playfairKey"
-              value="KEYWORD"
+              id="affineB"
+              value="8"
             />
           </div>
 
@@ -235,7 +253,8 @@
         const text = document.getElementById("inputText").value;
         const caesar_key = document.getElementById("caesarKey").value;
         const rail_key = document.getElementById("railKey").value;
-        const playfair_key = document.getElementById("playfairKey").value;
+        const affine_a = document.getElementById("affineA").value;
+        const affine_b = document.getElementById("affineB").value;
 
         if (!text) {
           alert("Please enter some text!");
@@ -252,7 +271,8 @@
               text: text,
               caesar_key: caesar_key,
               rail_key: rail_key,
-              playfair_key: playfair_key,
+              affine_a: affine_a,
+              affine_b: affine_b,
             }),
           });
 
